@@ -1,0 +1,36 @@
+---
+title: "Simulations with Ridge Regression"
+author: "Peter Ehmann"
+date: '`r Sys.Date()`'
+format:  
+  html:
+    toc: true
+    toc-location: left
+    toc-expand: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: false
+    theme: zephyr
+    grid:
+      sidebar-width: 200px
+      body-width: 1400px
+      margin-width: 100px
+      gutter-width: 1.5rem
+    code-links:
+      - repo
+execute: 
+  echo: false
+  message: false
+  warning: false
+  output: asis
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(targets)
+```
+
+```{r}
+tar_read(preview_dataset_)
+```

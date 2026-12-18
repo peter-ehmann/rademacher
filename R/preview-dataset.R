@@ -18,9 +18,12 @@ preview_dataset <- function(simulated_data) {
     head(10) |>
     gt() |>
     tab_header(
-      title = md("**Simulated Dataset**")
+      title = md("**First 10 rows of first 10 predictors**")
     ) |>
-    tab_options(quarto.disable_processing = TRUE)
+    tab_options(
+      quarto.disable_processing = TRUE,
+      table.align = "left"
+    )
 
   return(df)
 

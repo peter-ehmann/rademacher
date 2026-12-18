@@ -1,7 +1,17 @@
 ---
 title: "Simulations with Ridge Regression"
-author: "Peter Ehmann"
-date: '`r Sys.Date()`'
+subtitle: "Statistical Learning - Spring 2020"
+description: "Ridge regression tuning on a simulated dataset of rademacher random variables."
+author:
+  - name: Peter Ehmann
+    affiliations: 
+      - name: Rutgers University
+        city: New Brunswick
+        state: NJ
+date: December 18, 2026
+date-modified: last-modified
+categories: [glmnet, ridge regression, rademacher]
+title-block-banner: false
 format:  
   html:
     toc: true
@@ -12,9 +22,9 @@ format:
     code-fold: false
     theme: zephyr
     grid:
-      sidebar-width: 200px
-      body-width: 1400px
-      margin-width: 100px
+      sidebar-width: 400px
+      body-width: 1000px
+      margin-width: 300px
       gutter-width: 1.5rem
     code-links:
       - repo

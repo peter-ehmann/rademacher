@@ -16,7 +16,11 @@ preview_dataset <- function(simulated_data) {
   df <- simulated_data |>
     select(y, x1:x10) |>
     head(10) |>
-    gt()
+    gt() |>
+    tab_header(
+      title = md("**Simulated Dataset**")
+    ) |>
+    tab_options(quarto.disable_processing = TRUE)
 
   return(df)
 

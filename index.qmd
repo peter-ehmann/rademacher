@@ -28,9 +28,12 @@ execute:
 ```{r}
 #| label: setup
 #| include: false
+library(gt)
 library(targets)
 ```
 
 ```{r}
+#| label: preview-dataset
+#| layout-valign: center
 tar_read(preview_dataset_)
 ```

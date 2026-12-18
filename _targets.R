@@ -4,6 +4,8 @@
 #   https://books.ropensci.org/targets/walkthrough.html#inspect-the-pipeline
 
 # Load packages required to define the pipeline
+library(quarto)
+library(qs2)
 library(targets)
 library(tarchetypes)
 

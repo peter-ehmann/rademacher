@@ -8,6 +8,7 @@
 
 <meta name="author" content="Peter Ehmann">
 <meta name="dcterms.date" content="2026-12-18">
+<meta name="description" content="Ridge regression tuning on a simulated dataset of rademacher random variables.">
 
 <title>Simulations with Ridge Regression</title>
 <style>
@@ -47,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e7360ba82a486fb34f7a6edc034e1bb0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6bc9047e1bfaa4860826fe3256de49d2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -98,19 +99,37 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Simulations with Ridge Regression</h1>
+<p class="subtitle lead">Statistical Learning - Spring 2020</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">glmnet</div>
+    <div class="quarto-category">ridge regression</div>
+    <div class="quarto-category">rademacher</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Ridge regression tuning on a simulated dataset of rademacher random variables.
+  </div>
 </div>
 
-
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Peter Ehmann </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Rutgers University
+          </p>
+      </div>
+  </div>
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Peter Ehmann </p>
-          </div>
-  </div>
-    
+      
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
@@ -118,6 +137,12 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 18, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -127,27 +152,27 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="cell" data-layout-valign="center">
-<div id="erxxknajch" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#erxxknajch table {
+<div id="vsxslohivq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vsxslohivq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#erxxknajch thead, #erxxknajch tbody, #erxxknajch tfoot, #erxxknajch tr, #erxxknajch td, #erxxknajch th {
+#vsxslohivq thead, #vsxslohivq tbody, #vsxslohivq tfoot, #vsxslohivq tr, #vsxslohivq td, #vsxslohivq th {
   border-style: none;
 }
 
-#erxxknajch p {
+#vsxslohivq p {
   margin: 0;
   padding: 0;
 }
 
-#erxxknajch .gt_table {
+#vsxslohivq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
-  margin-left: auto;
+  margin-left: 0;
   margin-right: auto;
   color: #333333;
   font-size: 16px;
@@ -169,12 +194,12 @@ ul.task-list li input[type="checkbox"] {
   border-left-color: #D3D3D3;
 }
 
-#erxxknajch .gt_caption {
+#vsxslohivq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#erxxknajch .gt_title {
+#vsxslohivq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -186,7 +211,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-width: 0;
 }
 
-#erxxknajch .gt_subtitle {
+#vsxslohivq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -198,7 +223,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-width: 0;
 }
 
-#erxxknajch .gt_heading {
+#vsxslohivq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -210,13 +235,13 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#erxxknajch .gt_bottom_border {
+#vsxslohivq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#erxxknajch .gt_col_headings {
+#vsxslohivq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -231,7 +256,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#erxxknajch .gt_col_heading {
+#vsxslohivq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -251,7 +276,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#erxxknajch .gt_column_spanner_outer {
+#vsxslohivq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -263,15 +288,15 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 4px;
 }
 
-#erxxknajch .gt_column_spanner_outer:first-child {
+#vsxslohivq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#erxxknajch .gt_column_spanner_outer:last-child {
+#vsxslohivq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#erxxknajch .gt_column_spanner {
+#vsxslohivq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -283,11 +308,11 @@ ul.task-list li input[type="checkbox"] {
   width: 100%;
 }
 
-#erxxknajch .gt_spanner_row {
+#vsxslohivq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#erxxknajch .gt_group_heading {
+#vsxslohivq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -313,7 +338,7 @@ ul.task-list li input[type="checkbox"] {
   text-align: left;
 }
 
-#erxxknajch .gt_empty_group_heading {
+#vsxslohivq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -328,15 +353,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 
-#erxxknajch .gt_from_md > :first-child {
+#vsxslohivq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#erxxknajch .gt_from_md > :last-child {
+#vsxslohivq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#erxxknajch .gt_row {
+#vsxslohivq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -355,7 +380,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#erxxknajch .gt_stub {
+#vsxslohivq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -368,7 +393,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#erxxknajch .gt_stub_row_group {
+#vsxslohivq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -382,15 +407,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: top;
 }
 
-#erxxknajch .gt_row_group_first td {
+#vsxslohivq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#erxxknajch .gt_row_group_first th {
+#vsxslohivq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#erxxknajch .gt_summary_row {
+#vsxslohivq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -400,16 +425,16 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#erxxknajch .gt_first_summary_row {
+#vsxslohivq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#erxxknajch .gt_first_summary_row.thick {
+#vsxslohivq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#erxxknajch .gt_last_summary_row {
+#vsxslohivq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -419,7 +444,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#erxxknajch .gt_grand_summary_row {
+#vsxslohivq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -429,7 +454,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#erxxknajch .gt_first_grand_summary_row {
+#vsxslohivq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -439,7 +464,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-color: #D3D3D3;
 }
 
-#erxxknajch .gt_last_grand_summary_row_top {
+#vsxslohivq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -449,11 +474,11 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#erxxknajch .gt_striped {
+#vsxslohivq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#erxxknajch .gt_table_body {
+#vsxslohivq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -462,7 +487,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#erxxknajch .gt_footnotes {
+#vsxslohivq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -476,7 +501,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#erxxknajch .gt_footnote {
+#vsxslohivq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -485,7 +510,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#erxxknajch .gt_sourcenotes {
+#vsxslohivq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -499,7 +524,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#erxxknajch .gt_sourcenote {
+#vsxslohivq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -507,79 +532,79 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#erxxknajch .gt_left {
+#vsxslohivq .gt_left {
   text-align: left;
 }
 
-#erxxknajch .gt_center {
+#vsxslohivq .gt_center {
   text-align: center;
 }
 
-#erxxknajch .gt_right {
+#vsxslohivq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#erxxknajch .gt_font_normal {
+#vsxslohivq .gt_font_normal {
   font-weight: normal;
 }
 
-#erxxknajch .gt_font_bold {
+#vsxslohivq .gt_font_bold {
   font-weight: bold;
 }
 
-#erxxknajch .gt_font_italic {
+#vsxslohivq .gt_font_italic {
   font-style: italic;
 }
 
-#erxxknajch .gt_super {
+#vsxslohivq .gt_super {
   font-size: 65%;
 }
 
-#erxxknajch .gt_footnote_marks {
+#vsxslohivq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#erxxknajch .gt_asterisk {
+#vsxslohivq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#erxxknajch .gt_indent_1 {
+#vsxslohivq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#erxxknajch .gt_indent_2 {
+#vsxslohivq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#erxxknajch .gt_indent_3 {
+#vsxslohivq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#erxxknajch .gt_indent_4 {
+#vsxslohivq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#erxxknajch .gt_indent_5 {
+#vsxslohivq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#erxxknajch .katex-display {
+#vsxslohivq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#erxxknajch div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#vsxslohivq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
 <table class="gt_table" data-quarto-disable-processing="true" data-quarto-bootstrap="false">
   <thead>
     <tr class="gt_heading">
-      <td colspan="11" class="gt_heading gt_title gt_font_normal gt_bottom_border" style=""><span data-qmd-base64="KipTaW11bGF0ZWQgRGF0YXNldCoq"><span class="gt_from_md"><strong>Simulated Dataset</strong></span></span></td>
+      <td colspan="11" class="gt_heading gt_title gt_font_normal gt_bottom_border" style=""><span data-qmd-base64="KipGaXJzdCAxMCByb3dzIG9mIGZpcnN0IDEwIHByZWRpY3RvcnMqKg=="><span class="gt_from_md"><strong>First 10 rows of first 10 predictors</strong></span></span></td>
     </tr>
     
     <tr class="gt_col_headings">

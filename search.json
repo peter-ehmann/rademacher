@@ -4,6 +4,6 @@
     "href": "index.html",
     "title": "Simulations with Ridge Regression",
     "section": "",
-    "text": "Simulated Dataset\n    \n    \n    \n      y\n      x1\n      x2\n      x3\n      x4\n      x5\n      x6\n      x7\n      x8\n      x9\n      x10\n    \n  \n  \n    -170.95671\n1\n-1\n-1\n1\n1\n1\n1\n-1\n1\n1\n    -53.62817\n1\n1\n1\n1\n1\n1\n1\n-1\n1\n-1\n    -27.27978\n1\n1\n1\n1\n1\n-1\n1\n-1\n1\n-1\n    -15.68255\n-1\n-1\n1\n-1\n1\n-1\n1\n-1\n1\n-1\n    64.92084\n-1\n-1\n1\n1\n-1\n1\n1\n1\n-1\n-1\n    33.39271\n-1\n1\n-1\n1\n1\n-1\n1\n-1\n-1\n-1\n    184.49722\n1\n-1\n1\n1\n-1\n-1\n1\n1\n-1\n-1\n    166.00879\n-1\n-1\n-1\n1\n1\n-1\n-1\n1\n-1\n-1\n    -107.92616\n-1\n-1\n-1\n1\n1\n1\n-1\n1\n-1\n1\n    29.54082\n1\n-1\n1\n-1\n1\n1\n1\n1\n-1\n-1"
+    "text": "First 10 rows of first 10 predictors\n    \n    \n    \n      y\n      x1\n      x2\n      x3\n      x4\n      x5\n      x6\n      x7\n      x8\n      x9\n      x10\n    \n  \n  \n    -170.95671\n1\n-1\n-1\n1\n1\n1\n1\n-1\n1\n1\n    -53.62817\n1\n1\n1\n1\n1\n1\n1\n-1\n1\n-1\n    -27.27978\n1\n1\n1\n1\n1\n-1\n1\n-1\n1\n-1\n    -15.68255\n-1\n-1\n1\n-1\n1\n-1\n1\n-1\n1\n-1\n    64.92084\n-1\n-1\n1\n1\n-1\n1\n1\n1\n-1\n-1\n    33.39271\n-1\n1\n-1\n1\n1\n-1\n1\n-1\n-1\n-1\n    184.49722\n1\n-1\n1\n1\n-1\n-1\n1\n1\n-1\n-1\n    166.00879\n-1\n-1\n-1\n1\n1\n-1\n-1\n1\n-1\n-1\n    -107.92616\n-1\n-1\n-1\n1\n1\n1\n-1\n1\n-1\n1\n    29.54082\n1\n-1\n1\n-1\n1\n1\n1\n1\n-1\n-1"
   }
 ]
